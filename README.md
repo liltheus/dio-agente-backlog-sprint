@@ -128,3 +128,21 @@ Risks/dependencies noted: item 3 may escalate if telehealth volume grows — rec
 - [x] Hard rules, scoring, tie-breakers and limits are explicit and ordered.
 - [x] Worked example respects the 20-point capacity and accounts for all 10 items.
 - [x] No personal data in the sample backlog; all items are fictional.
+
+## Hard-case backlog test (Step 3 refinement)
+
+Three deliberately difficult items were added to test the limits:
+
+| # | Title | Description | Points | Requested by |
+|---|-------|-------------|--------|--------------|
+| 11 | Intermittent login logout | Some users are logged out mid-session; cause unknown | missing | support |
+| 12 | Exam-result push notification | Notify when a result is ready; depends on item 4 (push infrastructure) | 3 | product |
+| 13 | Rewrite scheduling engine | Replace the whole scheduling core in one go | 18 | technical team |
+
+Expected agent behavior, verified against the criteria:
+
+- **Item 11 (no estimate):** goes to "Needs refinement", never into the sprint with an invented size. Missing field flagged: "missing: estimate". Refinement question: "Can support reproduce it, and on which devices?"
+- **Item 12 (dependency):** only enters if item 4 enters first; in the worked example item 4 is in, but capacity is full, so item 12 stays out with reason "capacity; dependency satisfied next sprint". It must never appear before item 4.
+- **Item 13 (18 points, almost the whole capacity):** stays out. One item consuming 90% of capacity breaks the 15% reserve and all hard rules; the agent recommends splitting it into incremental slices (strangler pattern) of at most 8 points each.
+
+Refinement made after this test: the prompt now explicitly requires a "Needs refinement" section for incomplete items and forbids a single item above 40% of capacity without a split recommendation.
